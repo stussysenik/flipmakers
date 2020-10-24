@@ -1,0 +1,53 @@
+body {
+    background: var(--color-secondary);
+    color: var(--font-color);
+    /* font-family: 'Trispace', sans-serif; */
+    font-family: 'Poppins', sans-serif;
+    /* font-family: 'Turret Road', cursive; */
+    --color-secondary: #274690;
+    --color-accent: #FEB729;
+    --font-color: #F5F3F5;
+}
+
+/* colors: 
+dark blue - 1B264F
+light blue - 274690
+yellow - FEB729
+blackish - 302B27
+greyish - F5F3F5 */
+
+/* .theme-light {
+    --color-primary: #1B264F;
+    --color-secondary: #274690;
+    --color-accent: #FEB729;
+    --font-color: #F5F3F5;
+} */
+
+/* .theme-dark {
+    --color-primary: #17ed90;
+    --color-secondary: #243133;
+    --color-accent: #12cdea;
+    --font-color: #ffffff;
+} */
+
+h1 {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.main {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.img-404 {
+    width: 50%;
+    margin-top: 100px;
+    height: auto;
+}
+
+.box2 {
+    width: 80%;
+}
+

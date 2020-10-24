@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='description' content=''>
+    <meta name='author' content='Mill'>
+    <title>Flip Makers</title>
+    <link rel='stylesheet' type='text/css' href='style.css' />
+    <link href="https://fonts.googleapis.com/css2?family=Trispace:wght@500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato&family=Noto+Sans+JP&family=Poppins&family=Raleway&family=Turret+Road&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/ios/50/000000/fm-radio.png">
+</head>
+
+<body>
+    <a style="display: none" href="https://icons8.com/icon/25237/fm-radio">FM Radio icon by Icons8</a>
+    <audio src="src/audio/Rick Astley - Never Gonna Give You Up [ Tradução ].mp3" id="my_audio" loop="loop"></audio>
+    <div>
+        <a id="czech">Czech</a> |
+        <a id="english">English</a> |
+        <a id="color">Color</a>
+    </div>
+    <div id="main-container" class="main">
+        <div>
+            <img class="img-404" src="src/img/Astronaut-big.png">
+        </div>
+        <div class="box2">
+            <h1>Thank you for your support!</h1>
+            <a onClick="togglePlay()"><span id="playmessage">Stop the music</span></a>
+
+            <p><span id="main-message">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer auctor, mauris a iaculis
+                    vestibulum, neque nunc vestibulum massa, at tempus metus sapien quis lectus. Pellentesque aliquet
+                    mauris et risus malesuada, quis porta dolor tempor. Vestibulum at neque vel ex sodales ullamcorper.
+                    Mauris in odio at ligula congue sodales et eu sem. Suspendisse risus nunc, tristique in libero a,
+                    viverra feugiat nisl. Pellentesque ultricies metus in lacus convallis aliquet. Fusce interdum id
+                    ipsum at auctor. Pellentesque tincidunt cursus elit vel placerat. Nam lectus diam, sodales eu porta
+                    nec, aliquet faucibus urna. Pellentesque porttitor orci id nulla vehicula posuere. Class aptent
+                    taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                </span>
+            </p>
+        </div>
+    </div>
+    <script type="text/javascript">
+        // window.onload = function () {
+        //     document.getElementById("my_audio").play();
+        // }
+
+        const myAudio = document.getElementById("my_audio");
+        const mySpanMessage = document.getElementById("playmessage");
+        const czechLink = document.getElementById("czech").addEventListener("click", changeCzech);
+        const englishLink = document.getElementById("english").addEventListener("click", changeEnglish);
+        const color = document.getElementById("color").addEventListener("click", changeColorTheme);
+        const mainMessage = document.getElementById("main-message");
+
+        const myDate = new Date();
+        const myDay = myDate.getDay();
+        const weekday = ['Sunday', 'Monday', 'Tuesday',
+            'Wednesday', 'Thursday', 'Friday', 'Saturday'
+        ];
+
+        const ending = ['st', 'nd', 'rd', 'th'];
+
+        const nth = function (d) {
+            if (d > 3 && d < 21) return 'th';
+            switch (d % 10) {
+                case 1:
+                    return "st";
+                case 2:
+                    return "nd";
+                case 3:
+                    return "rd";
+                default:
+                    return "th";
+            }
+        }
+
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        y = myDate.getFullYear();
+        d = myDate.getDate();
+
+
+        function changeCzech() {
+            mainMessage.textContent = `Czech ${weekday[myDay]}`;
+        }
+
+        function changeEnglish() {
+            mainMessage.textContent = `As of ${d}${nth(myDate)} ${monthNames[myDate.getMonth()]} ${y},`;
+        }
+
+        let isPlaying = false;
+
+        function togglePlay() {
+            isPlaying ? myAudio.pause() : myAudio.play();
+        }
+
+        function changeColorTheme() {
+            color.classList.add("theme-dark");
+        }
+
+        myAudio.onplaying = function () {
+            isPlaying = true;
+            mySpanMessage.textContent = "You are annoying!";
+        }
+        myAudio.onpause = function () {
+            isPlaying = false;
+            mySpanMessage.textContent = "Or maybe not?";
+        }
+    </script>
+</body>
+
+</html>
